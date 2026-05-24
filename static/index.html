@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线知识竞赛平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 在线知识竞赛平台</h1>
+            <nav>
+                <button class="nav-btn active" data-page="home">首页</button>
+                <button class="nav-btn" data-page="questions">题库管理</button>
+                <button class="nav-btn" data-page="records">竞赛记录</button>
+            </nav>
+        </header>
+
+        <main id="app">
+            <div id="page-home" class="page">
+                <div class="hero">
+                    <h2>欢迎参加知识竞赛</h2>
+                    <p>创建房间或加入朋友的竞赛，实时答题，争夺排行榜！</p>
+                </div>
+                <div class="action-cards">
+                    <div class="card">
+                        <h3>🏠 创建竞赛</h3>
+                        <input type="text" id="host-name" placeholder="你的昵称">
+                        <button class="btn primary" id="create-room">创建房间</button>
+                    </div>
+                    <div class="card">
+                        <h3>🚪 加入竞赛</h3>
+                        <input type="text" id="join-name" placeholder="你的昵称">
+                        <input type="text" id="room-code" placeholder="房间码（6位）" maxlength="6">
+                        <button class="btn secondary" id="join-room">加入房间</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-questions" class="page hidden">
+                <div class="page-header">
+                    <h2>📚 题库管理</h2>
+                    <button class="btn primary" id="add-question-btn">添加题目</button>
+                </div>
+                <div id="questions-list" class="questions-list"></div>
+            </div>
+
+            <div id="page-records" class="page hidden">
+                <h2>📊 竞赛记录</h2>
+                <div id="records-list" class="records-list"></div>
+            </div>
+
+            <div id="page-host" class="page hidden">
+                <div class="room-header">
+                    <h2>房间号: <span id="display-room-code"></span></h2>
+                    <button class="btn secondary" id="back-home">退出房间</button>
+                </div>
+                <div class="quiz-container">
+                    <div class="players-panel">
+                        <h3>👥 玩家列表</h3>
+                        <div id="players-list" class="players-list"></div>
+                    </div>
+                    <div class="question-panel">
+                        <div id="quiz-content">
+                            <div class="waiting-room">
+                                <h3>等待玩家加入...</h3>
+                                <p>分享房间码给朋友，最多支持10人同时参与</p>
+                                <button class="btn primary" id="start-quiz">开始竞赛</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-panel">
+                        <h3>🏆 实时排行榜</h3>
+                        <div id="leaderboard" class="leaderboard"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-player" class="page hidden">
+                <div class="player-header">
+                    <h2>🎮 竞赛中</h2>
+                    <div class="player-info">
+                        <span>得分: <strong id="my-score">0</strong></span>
+                        <span>连击: <strong id="my-streak">0</strong>🔥</span>
+                    </div>
+                </div>
+                <div class="player-content">
+                    <div id="player-quiz-content" class="question-display"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="question-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>添加题目</h3>
+            <form id="question-form">
+                <div class="form-group">
+                    <label>题目类型</label>
+                    <select id="q-type" required>
+                        <option value="single">单选题</option>
+                        <option value="multi">多选题</option>
+                        <option value="judge">判断题</option>
+                        <option value="fill">填空题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>题目内容</label>
+                    <textarea id="q-content" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>图片URL（可选）</label>
+                    <input type="url" id="q-image">
+                </div>
+                <div class="form-group">
+                    <label>选项（用回车分隔，单选/多选/判断需要）</label>
+                    <textarea id="q-options" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>正确答案</label>
+                    <input type="text" id="q-answer" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>分类</label>
+                        <input type="text" id="q-category">
+                    </div>
+                    <div class="form-group">
+                        <label>难度</label>
+                        <select id="q-difficulty">
+                            <option value="easy">简单</option>
+                            <option value="medium">中等</option>
+                            <option value="hard">困难</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>限时(秒)</label>
+                        <input type="number" id="q-timelimit" value="30" min="5">
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn secondary" id="cancel-question">取消</button>
+                    <button type="submit" class="btn primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

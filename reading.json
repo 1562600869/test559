@@ -1,0 +1,49 @@
+{
+  "books": [
+    {
+      "title": "深度工作",
+      "total_pages": 300,
+      "current_page": 300,
+      "status": "finished",
+      "created_at": "2026-05-24T20:40:44.672190",
+      "updated_at": "2026-05-24T20:41:23.402475",
+      "finished_at": "2026-05-24T20:41:23.402484"
+    },
+    {
+      "title": "原子习惯",
+      "total_pages": 280,
+      "current_page": 0,
+      "status": "reading",
+      "created_at": "2026-05-24T20:41:02.726827",
+      "updated_at": "2026-05-24T20:41:02.726827",
+      "finished_at": null
+    },
+    {
+      "title": "认知觉醒",
+      "total_pages": 250,
+      "current_page": 250,
+      "status": "finished",
+      "created_at": "2026-05-24T20:41:02.776842",
+      "updated_at": "2026-05-24T20:41:23.444112",
+      "finished_at": "2026-05-24T20:41:23.444122"
+    },
+    {
+      "title": "测试书",
+      "total_pages": 100,
+      "current_page": 100,
+      "status": "finished",
+      "created_at": "2026-05-24T20:43",
+      "updated_at": "2026-05-24T20:43",
+      "finished_at": "2026-05-24T20:43"
+    },
+    {
+      "title": "测试书2",
+      "total_pages": 100,
+      "current_page": 50,
+      "status": "reading",
+      "created_at": "2026-05-24T20:44",
+      "updated_at": "2026-05-24T20:44",
+      "finished_at": null
+    }
+  ]
+}
